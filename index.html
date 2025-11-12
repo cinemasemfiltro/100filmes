@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Lista Cinema</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 text-white p-4 md:p-8">
+    <div class="max-w-6xl mx-auto">
+        
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center gap-4 mb-4">
+                <span class="text-4xl">📖</span>
+                <h1 class="text-4xl md:text-6xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Anti-Lista Cinema
+                </h1>
+            </div>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
+                100 filmes que você DEVERIA assistir ao invés dos mesmos blockbusters
+            </p>
+        </div>
+
+        <div class="mb-6 flex items-center gap-2 flex-wrap justify-center">
+            <span class="w-5 h-5">🔍</span>
+            <button
+                id="all-btn"
+                class="all-btn px-4 py-2 rounded-full text-sm transition-all bg-purple-500 text-white"
+                onclick="setGenre('all')"
+            >
+                Todos
+            </button>
+                        <button
+                data-genre="Drama Profundo"
+                class="genre-btn px-4 py-2 rounded-full text-sm transition-all bg-gray-800 text-gray-300 hover:bg-gray-700"
+                onclick="setGenre('Drama Profundo')"
+            >
+                Drama Profundo
+            </button>
+                        <button
+                data-genre="Ação Inteligente"
+                class="genre-btn px-4 py-2 rounded-full text-sm transition-all bg-gray-800 text-gray-300 hover:bg-gray-700"
+                onclick="setGenre('Ação Inteligente')"
+            >
+                Ação Inteligente
+            </button>
+                        <button
+                data-genre="Terror Conceitual"
+                class="genre-btn px-4 py-2 rounded-full text-sm transition-all bg-gray-800 text-gray-300 hover:bg-gray-700"
+                onclick="setGenre('Terror Conceitual')"
+            >
+                Terror Conceitual
+            </button>
+                        <button
+                data-genre="Ficção Científica"
+                class="genre-btn px-4 py-2 rounded-full text-sm transition-all bg-gray-800 text-gray-300 hover:bg-gray-700"
+                onclick="setGenre('Ficção Científica')"
+            >
+                Ficção Científica
+            </button>
+                        <button
+                data-genre="Crime e Suspense"
+                class="genre-btn px-4 py-2 rounded-full text-sm transition-all bg-gray-800 text-gray-300 hover:bg-gray-700"
+                onclick="setGenre('Crime e Suspense')"
+            >
+                Crime e Suspense
+            </button>
+                        <button
+                data-genre="Comédia Cult"
+                class="genre-btn px-4 py-2 rounded-full text-sm transition-all bg-gray-800 text-gray-300 hover:bg-gray-700"
+                onclick="setGenre('Comédia Cult')"
+            >
+                Comédia Cult
+            </button>
+                        <button
+                data-genre="Romance Alternativo"
+                class="genre-btn px-4 py-2 rounded-full text-sm transition-all bg-gray-800 text-gray-300 hover:bg-gray-700"
+                onclick="setGenre('Romance Alternativo')"
+            >
+                Romance Alternativo
+            </button>
+                        <button
+                data-genre="Animação Adulta"
+                class="genre-btn px-4 py-2 rounded-full text-sm transition-all bg-gray-800 text-gray-300 hover:bg-gray-700"
+                onclick="setGenre('Animação Adulta')"
+            >
+                Animação Adulta
+            </button>
+                        <button
+                data-genre="Cinema Brasileiro"
+                class="genre-btn px-4 py-2 rounded-full text-sm transition-all bg-gray-800 text-gray-300 hover:bg-gray-700"
+                onclick="setGenre('Cinema Brasileiro')"
+            >
+                Cinema Brasileiro
+            </button>
+                        <button
+                data-genre="Clássicos Esquecidos"
+                class="genre-btn px-4 py-2 rounded-full text-sm transition-all bg-gray-800 text-gray-300 hover:bg-gray-700"
+                onclick="setGenre('Clássicos Esquecidos')"
+            >
+                Clássicos Esquecidos
+            </button>
+                    </div>
+
+        <div class="mb-6 bg-gray-800 p-4 rounded-lg">
+            <div class="flex items-center justify-between mb-2">
+                <span class="font-semibold">Progresso</span>
+                <span id="progress-count" class="text-purple-400 font-bold">0/100</span>
+            </div>
+            <div class="w-full bg-gray-700 rounded-full h-3">
+                <div
+                    id="progress-bar"
+                    class="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full transition-all"
+                    style="width: 0%"
+                ></div>
+            </div>
+        </div>
+
+        <div id="movies-container" class="grid gap-4">
+                        <div
+                class="movie-card bg-gray-800 rounded-lg p-4 hover:bg-gray-750 transition-all border border-gray-700 hover:border-purple-500"
+                data-genre="Drama Profundo"
+                style="display: block;"
+            >
+                <div class="flex items-start gap-3">
+                    <input
+                        type="checkbox"
+                        data-titulo="Precious"
+                        class="mt-1 w-6 h-6 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all border-gray-600 hover:border-purple-400"
+                        onchange="toggleCheck(this.dataset.titulo)"
+                    >
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-purple-400 mb-1">Precious</h3>
+                        <p class="text-sm text-gray-400 mb-2">2009 • Lee Daniels</p>
+                        <p class="text-gray-300 mb-2">Enquanto The Blind Side ganhou Oscar com drama previsível, Precious oferece brutalidade crua sobre sobrevivência.</p>
+                        <p class="text-sm text-purple-300">📺 Prime Video, Apple TV</p>
+                    </div>
+                </div>
+            </div>
+                        <div
+                class="movie-card bg-gray-800 rounded-lg p-4 hover:bg-gray-750 transition-all border border-gray-700 hover:border-purple-500"
+                data-genre="Drama Profundo"
+                style="display: block;"
+            >
+                <div class="flex items-start gap-3">
+                    <input
+                        type="checkbox"
+                        data-titulo="Jagten"
+                        class="mt-1 w-6 h-6 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all border-gray-600 hover:border-purple-400"
+                        onchange="toggleCheck(this.dataset.titulo)"
+                    >
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-purple-400 mb-1">Jagten</h3>
+                        <p class="text-sm text-gray-400 mb-2">2012 • Thomas Vinterberg</p>
+                        <p class="text-gray-300 mb-2">Mais perturbador que qualquer thriller americano. Mostra como uma mentira destrói vidas.</p>
+                        <p class="text-sm text-purple-300">📺 MUBI, Looke</p>
+                    </div>
+                </div>
+            </div>
+                        <div
+                class="movie-card bg-gray-800 rounded-lg p-4 hover:bg-gray-750 transition-all border border-gray-700 hover:border-purple-500"
+                data-genre="Drama Profundo"
+                style="display: block;"
+            >
+                <div class="flex items-start gap-3">
+                    <input
+                        type="checkbox"
+                        data-titulo="Monster"
+                        class="mt-1 w-6 h-6 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all border-gray-600 hover:border-purple-400"
+                        onchange="toggleCheck(this.dataset.titulo)"
+                    >
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-purple-400 mb-1">Monster</h3>
+                        <p class="text-sm text-gray-400 mb-2">2003 • Patty Jenkins</p>
+                        <p class="text-gray-300 mb-2">Charlize Theron se transforma em serial killer real.</p>
+                        <p class="text-sm text-purple-300">📺 HBO Max</p>
+                    </div>
+                </div>
+            </div>
+                        <div
+                class="movie-card bg-gray-800 rounded-lg p-4 hover:bg-gray-750 transition-all border border-gray-700 hover:border-purple-500"
+                data-genre="Drama Profundo"
+                style="display: block;"
+            >
+                <div class="flex items-start gap-3">
+                    <input
+                        type="checkbox"
+                        data-titulo="Hunger"
+                        class="mt-1 w-6 h-6 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all border-gray-600 hover:border-purple-400"
+                        onchange="toggleCheck(this.dataset.titulo)"
+                    >
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-purple-400 mb-1">Hunger</h3>
+                        <p class="text-sm text-gray-400 mb-2">2008 • Steve McQueen</p>
+                        <p class="text-gray-300 mb-2">Take único de 17 minutos de diálogo puro. Cinema como arte.</p>
+                        <p class="text-sm text-purple-300">📺 MUBI</p>
+                    </div>
+                </div>
+            </div>
+                        <div
+                class="movie-card bg-gray-800 rounded-lg p-4 hover:bg-gray-750 transition-all border border-gray-700 hover:border-purple-500"
+                data-genre="Drama Profundo"
+                style="display: block;"
+            >
+                <div class="flex items-start gap-3">
+                    <input
+                        type="checkbox"
+                        data-titulo="A Separation"
+                        class="mt-1 w-6 h-6 rounded border-2 flex
